@@ -29,7 +29,7 @@ function ContactForm() {
           onChange={(e) => setForm({ ...form, message: e.target.value })}
         />
 
-        <button className="bg-black text-white p-2 rounded">
+        <button className="bg-indigo-600 text-white p-2 rounded hover:bg-indigo-700 transition">
           Submit
         </button>
 
