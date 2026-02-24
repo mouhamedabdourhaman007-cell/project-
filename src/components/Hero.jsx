@@ -2,7 +2,7 @@ function Hero() {
   return (
     <section
       id="hero"
-      className="py-24 bg-gradient-to-br from-[#f0f4ff] via-[#e0e7ff] to-[#d0d7ff]"
+      className="pt-32 pb-24 bg-gradient-to-br from-[#f0f4ff] via-[#e0e7ff] to-[#d0d7ff]"
     >
       <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 items-center gap-16">
 

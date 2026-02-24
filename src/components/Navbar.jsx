@@ -1,8 +1,11 @@
+import { useState } from "react";
 import { navLinks } from "../data/siteData";
 
 function Navbar() {
+  const [isOpen, setIsOpen] = useState(false);
+
   return (
-    <nav className="fixed w-full backdrop-blur-md bg-white/80 border-b border-gray-200">
+    <nav className="w-full bg-white border-b border-gray-200 fixed top-0 z-50">
       <div className="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
 
         <h1 className="text-xl font-bold text-indigo-600">
@@ -32,7 +35,42 @@ function Navbar() {
           </button>
         </div>
 
+        <button
+          className="md:hidden flex flex-col gap-1"
+          onClick={() => setIsOpen(!isOpen)}
+        >
+          <span className="w-6 h-0.5 bg-gray-800"></span>
+          <span className="w-6 h-0.5 bg-gray-800"></span>
+          <span className="w-6 h-0.5 bg-gray-800"></span>
+        </button>
       </div>
+
+      {isOpen && (
+        <div className="md:hidden bg-white border-t border-gray-200 px-6 py-6 space-y-4">
+
+          {navLinks.map((link) => (
+            <a
+              key={link.id}
+              href={`#${link.id}`}
+              onClick={() => setIsOpen(false)}
+              className="block text-gray-700 hover:text-gray-900 transition"
+            >
+              {link.label}
+            </a>
+          ))}
+
+          <div className="pt-4 space-y-3">
+            <button className="w-full px-4 py-2 border border-gray-300 rounded-md hover:bg-gray-100 transition">
+              Sign In
+            </button>
+
+            <button className="w-full px-4 py-2 bg-indigo-600 text-white rounded-md hover:bg-indigo-700 transition">
+              Get Started
+            </button>
+          </div>
+
+        </div>
+      )}
     </nav>
   );
 }
