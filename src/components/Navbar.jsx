@@ -35,14 +35,25 @@ function Navbar() {
           </button>
         </div>
 
-        <button
-          className="md:hidden flex flex-col gap-1"
-          onClick={() => setIsOpen(!isOpen)}
-        >
-          <span className="w-6 h-0.5 bg-gray-800"></span>
-          <span className="w-6 h-0.5 bg-gray-800"></span>
-          <span className="w-6 h-0.5 bg-gray-800"></span>
-        </button>
+<button
+  className="md:hidden relative w-8 h-8 flex items-center justify-center"
+  onClick={() => setIsOpen(!isOpen)}
+>
+  <span
+    className={`absolute h-0.5 w-6 bg-gray-800 transition-all duration-300 
+      ${isOpen ? "rotate-45" : "-translate-y-2"}`}
+  ></span>
+
+  <span
+    className={`absolute h-0.5 w-6 bg-gray-800 transition-all duration-300 
+      ${isOpen ? "opacity-0" : ""}`}
+  ></span>
+
+  <span
+    className={`absolute h-0.5 w-6 bg-gray-800 transition-all duration-300 
+      ${isOpen ? "-rotate-45" : "translate-y-2"}`}
+  ></span>
+</button>
       </div>
 
       {isOpen && (
